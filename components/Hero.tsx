@@ -5,43 +5,34 @@ import { useLocale } from "@/lib/i18n";
 export default function Hero() {
   const { t } = useLocale();
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 500], [0, 100]);
+  const y = useTransform(scrollY, [0, 500], [0, 150]);
 
   const stats = t('hero.stats') as { value: string; label: string }[];
-  const videoUrl = t('hero.videoUrl') as string | undefined;
-  const imageUrl = t('hero.imageUrl') as string;
 
   return (
     <section className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-primary">
-      {/* Ambient Moving Video Layer with High Contrast & Single Gradient Overlay */}
+      {/* Full-bleed animated background layer with parallax and continuous movement */}
       <motion.div 
         style={{ y }}
-        className="absolute inset-0 w-full h-full pointer-events-none"
+        className="absolute inset-0 w-full h-full overflow-hidden"
       >
-        {videoUrl ? (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={imageUrl}
-            className="w-full h-full object-cover opacity-75"
-          >
-            <source src={videoUrl} type="video/mp4" />
-          </video>
-        ) : (
+        <motion.div
+          animate={{ scale: [1, 1.08, 1], x: [0, -20, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0 w-full h-full"
+        >
           <img 
-            src={imageUrl} 
+            src={t('hero.imageUrl')} 
             alt="Salon Interior" 
-            className="w-full h-full object-cover opacity-75"
+            className="w-full h-full object-cover opacity-70"
           />
-        )}
-
-        {/* Exactly ONE Gradient Overlay for optimal readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
+        </motion.div>
+        {/* ONLY ONE single gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/45" />
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center w-full py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center w-full">
+        
         {/* Text Content */}
         <div className="max-w-2xl">
           <motion.div 
@@ -57,20 +48,20 @@ export default function Hero() {
               {t('hero.title')}
             </h1>
             
-            <p className="text-lg md:text-xl text-white/90 mb-10 leading-relaxed max-w-xl font-normal">
+            <p className="text-lg md:text-xl text-white/80 mb-10 leading-relaxed max-w-xl">
               {t('hero.subtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
-                href="#contact" 
-                className="bg-accent text-white px-8 py-4 rounded-full font-bold text-center hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20 text-base"
+                href="#contact"
+                className="bg-accent text-white px-8 py-4 rounded-full font-bold text-center hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20"
               >
                 {t('hero.ctaPrimary')}
               </a>
               <a 
                 href="#gallery" 
-                className="px-8 py-4 rounded-full font-bold text-center text-white border border-white/30 hover:bg-white/10 transition-colors text-base"
+                className="px-8 py-4 rounded-full font-bold text-center text-white border border-white/20 hover:bg-white/10 transition-colors"
               >
                 {t('hero.ctaSecondary')}
               </a>
@@ -82,14 +73,14 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/15"
+            className="grid grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10"
           >
             {stats.map((stat, idx) => (
               <div key={idx}>
                 <div className="text-3xl md:text-4xl font-display font-bold text-white mb-1">
                   {stat.value}
                 </div>
-                <div className="text-xs md:text-sm text-white/70 font-medium">
+                <div className="text-xs md:text-sm text-white/60 font-medium">
                   {stat.label}
                 </div>
               </div>
@@ -97,9 +88,9 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Side Visual Element (Solid Trust Card) */}
+        {/* Right Side Visual Element */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="hidden lg:block relative"
@@ -107,31 +98,32 @@ export default function Hero() {
           <div className="absolute inset-0 bg-accent/10 blur-[100px] rounded-full" />
           <div className="relative bg-white rounded-3xl p-8 shadow-2xl border border-gray-100">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-accent shrink-0">
+              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-accent">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
                 <div className="text-primary font-bold text-lg">Гарантія якості</div>
-                <div className="text-text-muted text-sm">Офіційно 7 днів на покриття</div>
+                <div className="text-text-muted text-sm">Офіційно 7 днів</div>
               </div>
             </div>
             <div className="space-y-4">
               {[
-                "Медична стерилізація в автоклаві класу B",
-                "Преміальна косметика (Kérastase, Lebel, Luxio)",
-                "Фіксована прозора вартість до початку роботи",
-                "100% автономне живлення від генератора та Starlink"
+                "Медична стерилізація інструментів",
+                "Преміальна косметика (Kérastase, Luxio)",
+                "Фіксована вартість до початку",
+                "Працюємо під час відключень світла"
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent" />
                   <span className="text-primary text-sm font-medium">{item}</span>
                 </div>
               ))}
             </div>
           </div>
         </motion.div>
+
       </div>
     </section>
   );
