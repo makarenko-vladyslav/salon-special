@@ -11,24 +11,17 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-primary">
-      {/* Full-bleed animated background layer with parallax and continuous movement */}
+      {/* Background Image with Parallax */}
       <motion.div 
         style={{ y }}
-        className="absolute inset-0 w-full h-full overflow-hidden"
+        className="absolute inset-0 w-full h-full"
       >
-        <motion.div
-          animate={{ scale: [1, 1.08, 1], x: [0, -20, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 w-full h-full"
-        >
-          <img 
-            src={t('hero.imageUrl')} 
-            alt="Salon Interior" 
-            className="w-full h-full object-cover opacity-70"
-          />
-        </motion.div>
-        {/* ONLY ONE single gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/45" />
+        <img 
+          src={t('hero.imageUrl')} 
+          alt="Salon Interior" 
+          className="w-full h-full object-cover opacity-40 mix-blend-overlay"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent" />
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center w-full">
@@ -54,7 +47,7 @@ export default function Hero() {
             
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
-                href="#contact"
+                href="#contact" 
                 className="bg-accent text-white px-8 py-4 rounded-full font-bold text-center hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20"
               >
                 {t('hero.ctaPrimary')}
@@ -88,7 +81,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Side Visual Element */}
+        {/* Right Side Visual Element (Solid Premium Card) */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
