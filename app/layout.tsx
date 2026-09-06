@@ -1,3 +1,5 @@
+import { MotionLayer } from "@/components/motion-layer";
+import "./motion-layer.css";
 import type { Metadata } from "next";
 import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -25,6 +27,7 @@ export default function RootLayout({
       </head>
       <body>
         <LocaleProvider>{children}</LocaleProvider>
+        <MotionLayer />
       </body>
     </html>
   );
